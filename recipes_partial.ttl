@@ -14,10 +14,19 @@
     skos:prefLabel "Thai" ;
     skos:altLabel  "ไทย" .
 
-# TODO: add at least one more cuisine class with skos:prefLabel + skos:altLabel
+:ItalianTraditional a :Cuisine ;
+    skos:prefLabel "Cucina Tradizionale" ;
+    skos:altLabel  "tradizionale" .
+
+:Arabic a :Cuisine ;
+    skos:prefLabel "Arabic" ;
+    skos:altLabel  "Middle Eastern" .
+
+#  add at least one more cuisine class with skos:prefLabel + skos:altLabel
 # so the 10 recipes you add can use a third cuisine. For Q2 in queries.py to
 # exercise the altLabel path, at least one recipe must use a cuisine whose
 # label only matches via skos:altLabel.
+
 
 # ---- Ingredient classes (SKOS-labeled) ----
 
@@ -33,12 +42,22 @@
     skos:prefLabel "chili" ;
     skos:altLabel  "chile" .
 
+    :rice a :Ingredient ;
+    skos:prefLabel "rice" ;
+    skos:altLabel  "arroz" .
+
+:tomato a :Ingredient ;
+    skos:prefLabel "tomato" ;
+    skos:altLabel  "pomodoro" .
+
 # ---- Authors ----
 
 :authorAlice a :Author ; :name "Alice Romano" .
 :authorBruno a :Author ; :name "Bruno Tanaka" .
 
-# TODO: add a few more :Author resources for your recipes to reference.
+#  add a few more :Author resources for your recipes to reference.
+:authorCarlos a :Author ; :name "Carlos Santana" .
+:authorDiana a :Author ; :name "Diana Prince" .
 
 # ---- Recipes (5 pre-filled; extend to 15) ----
 
@@ -77,7 +96,77 @@
     :author            :authorBruno ;
     :year              2023 .
 
-# TODO: add 10 more recipes (recipe006..recipe015) following the same pattern.
+#  add 10 more recipes (recipe006..recipe015) following the same pattern.
 # Use a mix of years from 2015 through 2024 so the post-2020 query (Q3) has
 # interesting boundaries. At least one recipe must use a cuisine whose label
 # match only succeeds via skos:altLabel — Q2's autograder verifies this.
+
+:recipe006 a :Recipe ;
+    :name              "Risotto Alla Milanese" ;
+    :cuisine           :ItalianTraditional ; # Triggers the skos:altLabel lookup for Q2
+    :primaryIngredient :rice ;
+    :author            :authorAlice ;
+    :year              2024 .
+
+:recipe007 a :Recipe ;
+    :name              "Spaghetti Carbonara" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :basil ;
+    :author            :authorAlice ;
+    :year              2015 .
+
+:recipe008 a :Recipe ;
+    :name              "Tomato Bruschetta" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :tomato ;
+    :author            :authorAlice ;
+    :year              2017 .
+
+:recipe009 a :Recipe ;
+    :name              "Thai Fried Rice" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :rice ;
+    :author            :authorBruno ;
+    :year              2020 .
+
+:recipe010 a :Recipe ;
+    :name              "Spaghetti al Pomodoro" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :tomato ;
+    :author            :authorDiana ;
+    :year              2016 .
+
+:recipe011 a :Recipe ;
+    :name              "Tom Yum Soup" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :chili ;
+    :author            :authorBruno ;
+    :year              2021 .
+
+:recipe012 a :Recipe ;
+    :name              "Thai Red Curry" ;
+    :cuisine           :Thai ;
+    :primaryIngredient :tomato ;
+    :author            :authorBruno ;
+    :year              2022 .
+
+:recipe013 a :Recipe ;
+    :name              "Stuffed Eggplant Mahshi" ;
+    :cuisine           :Arabic ;
+    :primaryIngredient :eggplant ;
+    :author            :authorDiana ;
+    :year              2018 .
+
+:recipe014 a :Recipe ;
+    :name              "Arabic Chicken Rice Bowl" ;
+    :cuisine           :Arabic ;
+    :primaryIngredient :rice ;
+    :author            :authorCarlos ;
+    :year              2023 .
+
+:recipe015 a :Recipe ;
+    :name              "Tuscan Tomato Soup" ;
+    :cuisine           :Italian ;
+    :primaryIngredient :tomato ;
+    :author            :authorDiana ;
+    :year              2019 .
